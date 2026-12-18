@@ -1,0 +1,42 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Environment variables (JANGAN pernah commit .env ke repo public)
+.env
+.env.*
+!.env.example
+
+# Database SQLite lokal
+local.db
+local.db-*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Vibecoding, AI agent skills, planning & dokumen handoff
+.agents/
+.claude/
+.cursor/
+.gemini/
+.codex/
+skills-lock.json
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+tasks/
+anti-slop/
+docs/
+SETUP.md
+theme.css
+
+# Editor, OS & logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

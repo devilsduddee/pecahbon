@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="pecahbon-logo-title">
+  <title id="pecahbon-logo-title">PecahBon logo</title>
+  <g id="symbol" fill="#000000">
+    <!-- Potongan atas-kiri struk bergerigi dengan lubang baris menu -->
+    <path fill-rule="evenodd" d="M 36 34 L 60 16 L 84 34 L 108 16 L 132 34 L 156 16 L 180 34 V 58 L 36 202 Z M 58 62 H 134 V 90 H 58 Z"/>
+    <!-- Potongan bawah-kanan struk terpisah celah diagonal 45 derajat -->
+    <path d="M 220 58 V 222 L 196 240 L 172 222 L 148 240 L 124 222 L 100 240 L 76 222 V 202 Z"/>
+  </g>
+</svg>

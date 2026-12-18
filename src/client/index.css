@@ -1,0 +1,134 @@
+/* ============================================================================
+ * Design System & Tokens Neo-Brutalism — PecahBon (Tailwind CSS v4 + StreamUI)
+ * Menggabungkan token theme.css, @streamuilib/react, dan aturan mobile-native
+ * ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend+Mega:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "@streamuilib/react/theme.css";
+@source "../../node_modules/@streamuilib/react/dist";
+
+/* Token tema statis PecahBon untuk Tailwind CSS v4 */
+@theme static {
+  --color-primary: #FFDB58;
+  --color-on-primary: #000000;
+  --color-secondary: #88AAEE;
+  --color-on-secondary: #000000;
+
+  --color-background: #FFFDF5;
+  --color-foreground: #0F172A;
+  --color-card: #FFFFFF;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #475569;
+  --color-border: #000000;
+
+  --color-success: #10B981;
+  --color-destructive: #DC2626;
+  --color-on-destructive: #FFFFFF;
+
+  --font-display: "Lexend Mega", sans-serif;
+  --font-sans: "Public Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Selaraskan variabel internal @streamuilib/react + kurva animasi responsif */
+:root {
+  --paper: #FFFDF5;
+  --paper-raised: #FFFFFF;
+  --paper-sunken: #F1F5F9;
+  --ink: #000000;
+  --ink-muted: #475569;
+  --ink-faint: rgba(0, 0, 0, 0.12);
+  --lime: #FFDB58;
+  --lime-soft: #FEF3C7;
+  --blue: #88AAEE;
+  --blue-soft: #E0EAFF;
+  --pink: #DC2626;
+  --pink-soft: #FEE2E2;
+  --on-bright: #000000;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Gaya dasar aplikasi, aksesibilitas sentuh mobile-native, dan tipografi */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+  }
+
+  /* Hilangkan jeda tap 300ms pada perangkat sentuh */
+  button, a, input, select, textarea, label, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Cegah seleksi teks kontrol saat tekan-tahan di ponsel, sambil menjaga isi konten tetap bisa disalin */
+  button, [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Pastikan ukuran font input minimal 16px agar iOS Safari tidak auto-zoom */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Class helper khusus angka nominal Rupiah agar kolom angka sejajar rapi */
+.money-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Class helper bayangan keras Neo-Brutalism */
+.brutal-box {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.brutal-box-sm {
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* Padding aman untuk header fixed pada perangkat ber-notch (safe-area) */
+.safe-fixed-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Animasi masuk modal dialog native yang halus tanpa memulai dari scale(0) */
+.brutal-dialog[open] {
+  animation: brutal-dialog-in 180ms var(--ease-out) both;
+}
+
+@keyframes brutal-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Hormati preferensi pengguna untuk mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
