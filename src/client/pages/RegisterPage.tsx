@@ -1,6 +1,6 @@
 // Halaman Registrasi akun baru dengan isolasi riwayat tagihan per user_id
 import { useState, type FormEvent } from 'react'
-import { Lock, Mail, User } from 'lucide-react'
+import { Loader2, Lock, Mail, User } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Alert,
@@ -167,7 +167,17 @@ export function RegisterPage() {
               disabled={isSubmitting}
               className="mt-2 w-full"
             >
-              {isSubmitting ? 'Mendaftarkan...' : 'Daftar Sekarang'}
+              {isSubmitting ? (
+                <>
+                  <Loader2
+                    className="size-4 animate-spin motion-reduce:animate-none"
+                    aria-hidden="true"
+                  />
+                  <span>Mendaftarkan...</span>
+                </>
+              ) : (
+                'Daftar Sekarang'
+              )}
             </Button>
           </CardContent>
         </form>

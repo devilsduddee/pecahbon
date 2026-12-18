@@ -22,6 +22,7 @@ import {
   buttonStyles,
 } from '@streamuilib/react'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
+import { BillDetailSkeleton } from '../components/LoadingSkeletons.tsx'
 import { ApiError, apiRequest } from '../lib/api.ts'
 import {
   formatRupiah,
@@ -191,13 +192,7 @@ export function BillDetailPage() {
   }
 
   if (isLoading) {
-    return (
-      <main className="mx-auto max-w-[1120px] px-4 py-8">
-        <div className="brutal-box bg-card p-6 text-sm font-semibold text-muted-foreground">
-          Memuat detail tagihan...
-        </div>
-      </main>
-    )
+    return <BillDetailSkeleton />
   }
 
   if (loadError || !bill) {

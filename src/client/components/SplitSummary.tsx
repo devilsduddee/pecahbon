@@ -1,4 +1,5 @@
 // Panel ringkasan perhitungan split bill secara live di samping/bawah form tagihan
+import { Loader2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
   Button,
@@ -109,7 +110,17 @@ export function SplitSummary({
           disabled={isSubmitting}
           className="min-h-12 w-full"
         >
-          {isSubmitting ? 'Menyimpan...' : submitLabel}
+          {isSubmitting ? (
+            <>
+              <Loader2
+                className="size-4 animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              <span>Menyimpan...</span>
+            </>
+          ) : (
+            submitLabel
+          )}
         </Button>
         <Link
           to={cancelTo}

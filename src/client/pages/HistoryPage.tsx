@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { Alert, Button, Input, buttonStyles } from '@streamuilib/react'
 import { BillCard, type BillSummaryItem } from '../components/BillCard.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
+import { HistoryGridSkeleton } from '../components/LoadingSkeletons.tsx'
 import { ApiError, apiRequest } from '../lib/api.ts'
 
 export function HistoryPage() {
@@ -122,13 +123,7 @@ export function HistoryPage() {
         </Alert>
       )}
 
-      {isLoading && (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <div className="brutal-box h-48 bg-card p-5 text-sm font-semibold text-muted-foreground">
-            Memuat riwayat tagihan...
-          </div>
-        </div>
-      )}
+      {isLoading && <HistoryGridSkeleton />}
 
       {!isLoading && errorMessage && (
         <Alert

@@ -1,6 +1,6 @@
 // Halaman Login pengguna dengan validasi eksplisit dan penjagaan isian saat gagal
 import { useState, type FormEvent } from 'react'
-import { Lock, Mail } from 'lucide-react'
+import { Loader2, Lock, Mail } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Alert,
@@ -142,7 +142,17 @@ export function LoginPage() {
               disabled={isSubmitting}
               className="mt-2 w-full"
             >
-              {isSubmitting ? 'Memproses...' : 'Masuk'}
+              {isSubmitting ? (
+                <>
+                  <Loader2
+                    className="size-4 animate-spin motion-reduce:animate-none"
+                    aria-hidden="true"
+                  />
+                  <span>Memproses...</span>
+                </>
+              ) : (
+                'Masuk'
+              )}
             </Button>
           </CardContent>
         </form>

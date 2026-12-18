@@ -8,6 +8,7 @@ import {
   type BillFormInitialData,
   type BillFormPayload,
 } from '../components/BillForm.tsx'
+import { BillFormSkeleton } from '../components/LoadingSkeletons.tsx'
 import { ApiError, apiRequest } from '../lib/api.ts'
 
 export function EditBillPage() {
@@ -88,11 +89,7 @@ export function EditBillPage() {
         </Link>
       </div>
 
-      {isLoading && (
-        <div className="brutal-box bg-card p-6 text-sm font-semibold text-muted-foreground">
-          Memuat data tagihan...
-        </div>
-      )}
+      {isLoading && <BillFormSkeleton />}
 
       {!isLoading && loadError && (
         <Alert

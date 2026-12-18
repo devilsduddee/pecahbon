@@ -1,5 +1,6 @@
 // Konfigurasi routing aplikasi PecahBon beserta proteksi rute berbasis AuthContext
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { AppShellSkeleton, AuthCardSkeleton } from './components/LoadingSkeletons.tsx'
 import { Navbar } from './components/Navbar.tsx'
 import { AuthProvider, useAuth } from './lib/auth.tsx'
 import { BillDetailPage } from './pages/BillDetailPage.tsx'
@@ -10,22 +11,12 @@ import { LandingPage } from './pages/LandingPage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { RegisterPage } from './pages/RegisterPage.tsx'
 
-function SessionLoadingScreen() {
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-md items-center justify-center px-4">
-      <div className="brutal-box bg-card px-6 py-4 text-center font-semibold">
-        Memeriksa sesi login...
-      </div>
-    </main>
-  )
-}
-
 // Rute khusus tamu (Login/Register): alihkan ke beranda jika sudah masuk
 function PublicOnlyRoute() {
   const { user, isLoading } = useAuth()
 
   if (isLoading) {
-    return <SessionLoadingScreen />
+    return <AuthCardSkeleton />
   }
   if (user) {
     return <Navigate to="/" replace />
@@ -38,7 +29,7 @@ function ProtectedRoute() {
   const { user, isLoading } = useAuth()
 
   if (isLoading) {
-    return <SessionLoadingScreen />
+    return <AppShellSkeleton />
   }
   if (!user) {
     return <Navigate to="/login" replace />
@@ -57,7 +48,7 @@ function HomeRoute() {
   const { user, isLoading } = useAuth()
 
   if (isLoading) {
-    return <SessionLoadingScreen />
+    return <AppShellSkeleton />
   }
   if (!user) {
     return <LandingPage />
