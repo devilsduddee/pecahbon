@@ -16,7 +16,7 @@ Setiap pengguna masuk dengan akun sendiri, sehingga catatan tagihan tersimpan pr
 
 ## Tujuan pembuatan proyek
 
-PecahBon dibuat untuk memenuhi tugas Ujian Praktikum Pemrograman Web (PTA 26/27) sekaligus menjadi proyek portofolio publik di GitHub. Aplikasi ini menerapkan operasi tambah, lihat, ubah, dan hapus data yang terhubung ke database relasional, dilengkapi pendaftaran dan login akun agar riwayat tagihan tiap pengguna tetap terpisah.
+PecahBon dibuat untuk memenuhi tugas Ujian Praktikum Pemrograman Web (PTA 26/27) sekaligus menjadi proyek publik di GitHub. Aplikasi ini menerapkan operasi tambah, lihat, ubah, dan hapus data yang terhubung ke database relasional, dilengkapi pendaftaran dan login akun agar riwayat tagihan tiap pengguna tetap terpisah.
 
 ## Apa saja yang bisa dilakukan di PecahBon?
 
@@ -95,8 +95,6 @@ Pastikan sudah terpasang Node.js versi 22.12 atau lebih baru dan memiliki databa
 | `JWT_SECRET` | Ya | String acak minimal 16 karakter (disarankan 32 karakter atau lebih) untuk menandatangani sesi login |
 | `PORT` | Tidak | Nomor port server (bawaan `3000`) |
 | `CORS_ORIGIN` | Tidak | Alamat asal yang diizinkan mengakses API (bawaan `http://localhost:3000`) |
-
-Jangan menaruh prefix `VITE_` pada variabel rahasia server dan pastikan file `.env` tidak pernah dimasukkan ke GitHub.
 
 ## Daftar endpoint API
 
