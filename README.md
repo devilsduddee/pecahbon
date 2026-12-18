@@ -14,7 +14,7 @@ Berbeda dari kalkulator manual di ponsel atau fitur split bill yang mengikat pen
 
 ### Tujuan Pembuatan
 
-Proyek ini dibuat untuk memenuhi **Ujian Praktikum Pemrograman Web (PTA 25/26)** sekaligus sebagai repositori portofolio publik di GitHub dengan fokus pada:
+Proyek ini dibuat untuk memenuhi **Ujian Praktikum Pemrograman Web (PTA 26/27)** sekaligus sebagai repositori portofolio publik di GitHub dengan fokus pada:
 1. Implementasi penuh operasi **CRUD** (`Create`, `Read`, `Update`, `Delete`) yang terhubung ke database relasional.
 2. Isolasi data pengguna melalui autentikasi dasar berbasis token JWT dan *password hashing*.
 3. Struktur kode yang modular, eksplisit, dan mudah dibaca untuk sesi tanya jawab teknis (*bedah kode*).
