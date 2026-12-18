@@ -5,10 +5,10 @@ import { Hono } from 'hono'
 import {
   listBillSummariesForUser,
   loadBillDetailForUser,
-} from '../db/billQueries.ts'
-import { db } from '../db/client.ts'
-import { authMiddleware, getAuthUserId } from '../middleware/auth.ts'
-import { validateBillPayload } from '../utils/splitCalculator.ts'
+} from '../db/billQueries.js'
+import { db } from '../db/client.js'
+import { authMiddleware, getAuthUserId } from '../middleware/auth.js'
+import { validateBillPayload } from '../utils/splitCalculator.js'
 
 const billRoutes = new Hono()
 

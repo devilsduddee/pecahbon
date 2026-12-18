@@ -2,12 +2,12 @@
 import { randomUUID } from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import { Hono } from 'hono'
-import { db } from '../db/client.ts'
+import { db } from '../db/client.js'
 import {
   authMiddleware,
   createAuthToken,
   getAuthUserId,
-} from '../middleware/auth.ts'
+} from '../middleware/auth.js'
 
 const authRoutes = new Hono()
 

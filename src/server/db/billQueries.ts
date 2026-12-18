@@ -1,9 +1,9 @@
 // Query SQL terisolasi untuk membaca ringkasan dan detail tagihan milik satu user
-import { db } from './client.ts'
+import { db } from './client.js'
 import {
   calculateServerBillSplit,
   type ChargeMode,
-} from '../utils/splitCalculator.ts'
+} from '../utils/splitCalculator.js'
 
 // Mengambil detail lengkap 1 tagihan + kalkulasi split jika dimiliki oleh userId
 export async function loadBillDetailForUser(billId: string, userId: string) {

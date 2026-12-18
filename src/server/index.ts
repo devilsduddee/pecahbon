@@ -1,45 +1,15 @@
-// Entry utama server PecahBon: melayani API Hono (/api/*) dan frontend React pada 1 port (3000)
+// Entry server lokal PecahBon: menjalankan API Hono + Vite dev middleware / static dist di port 3000
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
 import { getRequestListener, serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
-import { Hono } from 'hono'
-import { cors } from 'hono/cors'
-import { db, initDb } from './db/client.ts'
-import authRoutes from './routes/auth.ts'
-import billRoutes from './routes/bills.ts'
+import { app } from './app.js'
+import { initDb } from './db/client.js'
 
-const app = new Hono()
 const port = Number(process.env.PORT || 3000)
 const isDevMode = process.argv.includes('--dev')
-
-// Pasang middleware CORS sebelum route /api/* agar aman jika diakses dari origin lain
-const allowedOrigin = process.env.CORS_ORIGIN || `http://localhost:${port}`
-app.use(
-  '/api/*',
-  cors({
-    origin: allowedOrigin,
-    allowHeaders: ['Content-Type', 'Authorization'],
-    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  }),
-)
-
-// Endpoint pengecekan kesehatan server dan konektivitas database
-app.get('/api/health', async (c) => {
-  try {
-    await db.execute('SELECT 1')
-    return c.json({ status: 'ok' }, 200)
-  } catch (err) {
-    console.error('[GET /api/health] Gagal koneksi ke database:', err)
-    return c.json({ error: 'Database tidak dapat diakses' }, 500)
-  }
-})
-
-// Daftarkan seluruh route API di bawah /api/*
-app.route('/api/auth', authRoutes)
-app.route('/api/bills', billRoutes)
 
 async function startServer(): Promise<void> {
   try {
@@ -92,7 +62,7 @@ async function startServer(): Promise<void> {
       return
     }
 
-    // Mode produksi: sajikan file statis hasil build Vite dari folder dist/
+    // Mode produksi lokal: sajikan file statis hasil build Vite dari folder dist/
     const distDir = resolve(process.cwd(), 'dist')
     if (existsSync(distDir)) {
       app.use('/*', serveStatic({ root: './dist' }))

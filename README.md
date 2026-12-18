@@ -47,6 +47,8 @@ Bagi pembaca teknis atau penguji praktikum, berikut teknologi yang dipakai untuk
 
 ```text
 pecahbon/
+├── api/
+│   └── index.ts                  # Adapter Vercel Serverless untuk meneruskan request /api/* ke Hono
 ├── assets/brand/                 # Master logo SVG dan panduan penggunaan merek
 ├── public/                       # Ikon aplikasi, favicon, dan manifest web
 ├── src/
@@ -56,6 +58,7 @@ pecahbon/
 ├── index.html                    # Halaman awal HTML
 ├── package.json                  # Daftar paket dan perintah npm
 ├── tsconfig.json                 # Pengaturan TypeScript
+├── vercel.json                   # Konfigurasi build, serverless function, dan rewrite SPA di Vercel
 └── vite.config.ts                # Pengaturan Vite dan Tailwind CSS v4
 ```
 
@@ -85,6 +88,17 @@ Pastikan sudah terpasang Node.js versi 22.12 atau lebih baru dan memiliki databa
    ```bash
    npm run typecheck
    ```
+
+## Deploy ke Vercel
+
+Proyek ini sudah menyiapkan [api/index.ts](./api/index.ts) dan [vercel.json](./vercel.json) agar frontend Vite (`dist/`) disajikan dari CDN Vercel sementara seluruh endpoint `/api/*` dijalankan lewat Vercel Functions.
+
+1. Hubungkan repositori GitHub ini ke proyek baru di dashboard Vercel.
+2. Pada pengaturan Environment Variables di Vercel, masukkan tiga variabel wajib berikut (untuk seluruh environment Production, Preview, dan Development):
+   - `TURSO_DATABASE_URL`
+   - `TURSO_AUTH_TOKEN`
+   - `JWT_SECRET` (minimal 16 karakter, disarankan 32 karakter acak atau lebih)
+3. Klik Deploy. Setelah aktif, buka `/api/health` untuk memastikan koneksi database Turso mengembalikan `{"status":"ok"}`.
 
 ## Daftar environment variables
 
