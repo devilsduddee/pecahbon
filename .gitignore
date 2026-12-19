@@ -19,14 +19,8 @@ local.db-*
 
 # Vibecoding, AI agent skills, planning & dokumen handoff
 .agents/
-.claude/
-.cursor/
-.gemini/
-.codex/
 skills-lock.json
 AGENTS.md
-CLAUDE.md
-GEMINI.md
 tasks/
 anti-slop/
 docs/
